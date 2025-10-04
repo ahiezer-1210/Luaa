@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto - Mascarilla Lua</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Texto dorado degradado */
+    .gold-text {
+      background: linear-gradient(90deg, #ffd700, #f59e0b, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Botón dorado animado */
+    .btn-gold {
+      background: linear-gradient(90deg, #f59e0b, #ffd700);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+      transition: 0.6s;
+    }
+    .btn-gold:hover::after {
+      left: 100%;
+    }
+    .btn-gold:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.7);
+    }
+    /* Animaciones de aparición */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-black text-gray-200 font-sans">
+
+  <!-- Producto -->
+  <section class="py-20 text-center bg-gradient-to-b from-black via-gray-900 to-black">
+    <h1 class="text-5xl font-extrabold gold-text mb-10 fade-up">Mascarilla Nocturna Lua</h1>
+    <div class="bg-white text-black rounded-2xl shadow-2xl max-w-lg mx-auto p-8 fade-up">
+      <img src="WhatsApp Image 2025-10-01 at 9.11.25 PM.jpeg" alt="Mascarilla Lua" class="mx-auto w-80 rounded-xl shadow-lg mb-8">
+      <p class="text-lg text-gray-700">
+        Mascarilla nocturna enriquecida con aloe vera y ácido hialurónico. Hidrata profundamente, regenera la piel mientras duermes y deja un acabado fresco al despertar.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sección de comentarios -->
+  <section class="bg-white py-20">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6 gold-text fade-up">Deja tu comentario</h2>
+      <p class="mb-8 text-gray-700 fade-up">Queremos escuchar tus experiencias, dudas o sugerencias sobre este producto.</p>
+      <form class="grid gap-5 fade-up">
+        <input type="text" placeholder="Nombre" class="p-3 rounded border border-gray-400 bg-gray-50 text-black" />
+        <textarea placeholder="Escribe tu comentario" rows="4" class="p-3 rounded border border-gray-400 bg-gray-50 text-black"></textarea>
+        <button class="btn-gold text-black font-semibold py-3 rounded">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-center p-6 border-t border-yellow-500">
+    <p class="text-gray-400">&copy; 2025 <span class="gold-text">Lua</span>. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Script para animaciones -->
+  <script>
+    const faders = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+    faders.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
